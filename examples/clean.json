@@ -1,0 +1,17 @@
+{
+  "factors": {
+    "tone": [
+      "brief",
+      "formal"
+    ],
+    "shots": [
+      "zero",
+      "few"
+    ],
+    "format": [
+      "json",
+      "text"
+    ]
+  },
+  "template": "Tone: {tone}. Examples: {shots}. Return {format}."
+}

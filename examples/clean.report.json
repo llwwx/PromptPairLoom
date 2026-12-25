@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "full_factorial_rows": 8,
+    "selected_rows": 4,
+    "pairs_total": 12,
+    "pairs_covered": 12
+  },
+  "details": {
+    "rows": [
+      {
+        "format": "json",
+        "shots": "few",
+        "tone": "brief"
+      },
+      {
+        "format": "json",
+        "shots": "zero",
+        "tone": "formal"
+      },
+      {
+        "format": "text",
+        "shots": "few",
+        "tone": "formal"
+      },
+      {
+        "format": "text",
+        "shots": "zero",
+        "tone": "brief"
+      }
+    ],
+    "uncovered": [],
+    "rendered_prompts": [
+      "Tone: brief. Examples: few. Return json.",
+      "Tone: formal. Examples: zero. Return json.",
+      "Tone: formal. Examples: few. Return text.",
+      "Tone: brief. Examples: zero. Return text."
+    ]
+  }
+}

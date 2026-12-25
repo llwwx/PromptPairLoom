@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "full_factorial_rows": 8,
+    "selected_rows": 1,
+    "pairs_total": 12,
+    "pairs_covered": 3
+  },
+  "details": {
+    "rows": [
+      {
+        "format": "json",
+        "shots": "few",
+        "tone": "brief"
+      }
+    ],
+    "uncovered": [
+      [
+        "format",
+        "json",
+        "shots",
+        "zero"
+      ],
+      [
+        "format",
+        "json",
+        "tone",
+        "formal"
+      ],
+      [
+        "format",
+        "text",
+        "shots",
+        "few"
+      ],
+      [
+        "format",
+        "text",
+        "shots",
+        "zero"
+      ],
+      [
+        "format",
+        "text",
+        "tone",
+        "brief"
+      ],
+      [
+        "format",
+        "text",
+        "tone",
+        "formal"
+      ],
+      [
+        "shots",
+        "few",
+        "tone",
+        "formal"
+      ],
+      [
+        "shots",
+        "zero",
+        "tone",
+        "brief"
+      ],
+      [
+        "shots",
+        "zero",
+        "tone",
+        "formal"
+      ]
+    ],
+    "rendered_prompts": [
+      "Tone: brief. Examples: few. Return json."
+    ]
+  }
+}
