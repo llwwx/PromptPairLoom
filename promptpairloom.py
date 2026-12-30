@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Build compact prompt experiments with explicit pairwise coverage."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -51,12 +58,32 @@ PROJECT = "PromptPairLoom"
 TAGLINE = "Build compact prompt experiments with explicit pairwise coverage."
 
 
+def _forbidden(clauses, keys, levels):
+    """Compile partial assignments into positional tests for candidate rows."""
+    if not isinstance(clauses, list) or len(clauses) > 256:
+        raise ValueError("exclude must contain at most 256 assignments")
+    indices = {name: i for i, name in enumerate(keys)}
+    rules = []
+    for clause in clauses:
+        if not isinstance(clause, dict) or not clause:
+            raise ValueError("an exclusion must specify a factor")
+        match = []
+        for name, value in clause.items():
+            if name not in indices or value not in levels[indices[name]]:
+                raise ValueError(f"unknown excluded factor or level: {name}")
+            match.append((indices[name], value))
+        rules.append(match)
+    return rules
+
+
 def analyze(data, base_dir):
     from itertools import combinations, product
 
     factors = data["factors"]
     if not isinstance(factors, dict) or not 2 <= len(factors) <= 8:
         raise ValueError("need 2–8 factors")
+    if any(not isinstance(key, str) or not key.strip() for key in factors):
+        raise ValueError("invalid factor name")
     keys = sorted(factors)
     levels = []
     for k in keys:
@@ -74,10 +101,16 @@ def analyze(data, base_dir):
         raise ValueError("Cartesian product exceeds 4096")
     limit = integer(data.get("max_rows", size), 1, size)
     pairs = list(combinations(range(len(keys)), 2))
+    rules = _forbidden(data.get("exclude", []), keys, levels)
     candidates = []
     for row in product(*levels):
+        if any(all(row[pos] == level for pos, level in rule) for rule in rules):
+            continue
         coverage = {(i, row[i], j, row[j]) for i, j in pairs}
         candidates.append((row, coverage))
+    feasible = len(candidates)
+    if not feasible:
+        raise ValueError("exclusions leave no feasible prompt")
     universe = set().union(*(p for _, p in candidates))
     left = set(universe)
     chosen = []
@@ -108,7 +141,7 @@ def analyze(data, base_dir):
         if fields != set(keys):
             raise ValueError("template fields must match factor names")
         details["rendered_prompts"] = [template.format_map(row) for row in chosen]
-    return report(
+    result = report(
         not left,
         {
             "full_factorial_rows": size,
@@ -118,6 +151,16 @@ def analyze(data, base_dir):
         },
         details,
     )
+    if "exclude" in data:
+        impossible = [
+            [keys[i], a, keys[j], b]
+            for i, j in pairs
+            for a, b in product(levels[i], levels[j])
+            if (i, a, j, b) not in universe
+        ]
+        details["infeasible_pairs"] = impossible
+        result["summary"].update(feasible_rows=feasible, infeasible_pairs=len(impossible))
+    return result
 
 
 def main(argv=None):
@@ -131,12 +174,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

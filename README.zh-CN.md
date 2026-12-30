@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="PromptPairLoom · 两两因素覆盖、缺口报告、提示词变体渲染" width="100%">
 
-**两两因素覆盖、缺口报告、提示词变体渲染**
+**生成符合互斥约束的提示词测试矩阵。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,35 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+若少样本示例只有纯文本版，可排除 `{"format":"json","shots":"few"}`。生成器会跳过该组合，原有 8 种配置剩下 6 种。
+
+```bash
+python promptpairloom.py examples/constraints.json --json
+```
+
+[输入](examples/constraints.json) → [完整报告](examples/constraints.report.json)，`PASS`，退出码 `0`。
+
+报告中的 `summary`
+
+```json
+{
+  "full_factorial_rows": 8,
+  "selected_rows": 5,
+  "pairs_total": 11,
+  "pairs_covered": 11,
+  "feasible_rows": 6,
+  "infeasible_pairs": 1
+}
+```
+
+## 哪些取值对确实漏测？
+
+在 `exclude` 中填写至多 256 条非空局部配置。候选行只要匹配**任意一条配置的全部字段**就会被剔除。字段和取值必须出现在 `factors` 中。4,096 行上限按筛选前的组合数计算。全部剔除时返回输入错误。
+
+分母 `pairs_total` 是剩余完整配置所含取值对的并集。`details.infeasible_pairs` 列出无法出现的取值对，`details.uncovered` 列出受 `max_rows` 限制未覆盖的可行取值对。只有后者会触发复核。`rendered_prompts` 均由允许的行渲染。
 
 ## 为什么用 PromptPairLoom
 

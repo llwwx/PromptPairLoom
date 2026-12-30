@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="PromptPairLoom · Build compact prompt experiments with explicit pairwise coverage." width="100%">
 
-**Build compact prompt experiments with explicit pairwise coverage.**
+**Build a prompt test matrix that respects incompatible options.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,35 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Suppose the few-shot examples are plain text. Exclude `{"format":"json","shots":"few"}` so the generator never pairs those examples with JSON output. Six of eight configurations remain.
+
+```bash
+python promptpairloom.py examples/constraints.json --json
+```
+
+[Input](examples/constraints.json) → [Full report](examples/constraints.report.json) · `PASS` · exit `0`.
+
+Reported `summary`
+
+```json
+{
+  "full_factorial_rows": 8,
+  "selected_rows": 5,
+  "pairs_total": 11,
+  "pairs_covered": 11,
+  "feasible_rows": 6,
+  "infeasible_pairs": 1
+}
+```
+
+## Which pairs are actually missing?
+
+Use `exclude` for up to 256 nonempty partial assignments. A row is removed if it matches **all** fields of **any** assignment. Keys and values must exist in `factors`. The 4,096-row limit applies before filtering. Removing every row is an input error.
+
+The denominator `pairs_total` is the union of pairs found in the remaining full configurations. `details.infeasible_pairs` lists pairs that cannot occur. `details.uncovered` lists feasible pairs missed under `max_rows`. Only the second list triggers review. Every `rendered_prompts` entry uses a permitted row.
 
 ## Why PromptPairLoom?
 

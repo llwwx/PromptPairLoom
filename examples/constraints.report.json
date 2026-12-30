@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "full_factorial_rows": 8,
+    "selected_rows": 5,
+    "pairs_total": 11,
+    "pairs_covered": 11,
+    "feasible_rows": 6,
+    "infeasible_pairs": 1
+  },
+  "details": {
+    "rows": [
+      {
+        "format": "json",
+        "shots": "zero",
+        "tone": "brief"
+      },
+      {
+        "format": "text",
+        "shots": "few",
+        "tone": "brief"
+      },
+      {
+        "format": "text",
+        "shots": "zero",
+        "tone": "formal"
+      },
+      {
+        "format": "json",
+        "shots": "zero",
+        "tone": "formal"
+      },
+      {
+        "format": "text",
+        "shots": "few",
+        "tone": "formal"
+      }
+    ],
+    "uncovered": [],
+    "rendered_prompts": [
+      "Tone: brief. Examples: zero. Return json.",
+      "Tone: brief. Examples: few. Return text.",
+      "Tone: formal. Examples: zero. Return text.",
+      "Tone: formal. Examples: zero. Return json.",
+      "Tone: formal. Examples: few. Return text."
+    ],
+    "infeasible_pairs": [
+      [
+        "format",
+        "json",
+        "shots",
+        "few"
+      ]
+    ]
+  }
+}
