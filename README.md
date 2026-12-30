@@ -69,7 +69,7 @@ promptpairloom examples/flagged.json
 
 ## How it works
 
-Testing every combination of prompt variants grows exponentially. Greedy set cover chooses candidate rows covering all factor-value pairs and verifies actual coverage.
+Testing every combination of prompt variants grows exponentially. The greedy search picks feasible rows that cover the most remaining value pairs. It reports actual coverage when it reaches the row limit or covers all feasible pairs.
 
 ## Integration
 

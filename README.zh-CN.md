@@ -69,7 +69,7 @@ promptpairloom examples/flagged.json
 
 ## 工作原理
 
-factors 含 2 到 8 个因素，各自选项唯一且非空，笛卡尔积不超过 4096。贪心选择覆盖成对取值的行，可配置 max_rows 和 template。
+从允许的提示词组合中，每次贪心选择能覆盖最多剩余取值对的一行。达到预算或完成覆盖后，按实际选择的行核对覆盖情况。
 
 ## 集成示例
 
@@ -112,7 +112,7 @@ promptpairloom examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`factors` 含 2 到 8 个因素，每个因素的选项是互不重复的非空字符串。筛选前最多允许 4,096 个组合。可用 `max_rows` 限制生成行数。提供 `template` 时，只允许简单占位符，名称集合必须与全部因素名一致，输出中会附上渲染后的提示词。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -149,7 +149,11 @@ promptpairloom [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-两两覆盖不能保证所有高阶组合都出现。
+贪心算法不保证行数最少。覆盖所有可行的取值对也不能保证覆盖三个或更多因素的联合取值。
+
+## 相关项目
+
+[Microsoft PICT](https://github.com/microsoft/pict) 和 [allpairspy](https://github.com/pairwise-testing/python-allpairspy) 都能生成两两组合测试用例。PromptPairLoom 侧重提示词渲染，严格限制生成行数，并列出仍未覆盖的可行取值对。
 
 ## 开发验证
 
