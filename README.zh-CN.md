@@ -1,26 +1,33 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="PromptPairLoom · 两两因素覆盖、缺口报告、提示词变体渲染" width="100%">
-
-**生成符合互斥约束的提示词测试矩阵。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/PromptPairLoom/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="PromptPairLoom · 精简用例，覆盖所有可行组合对" width="100%">
+
+**按语气、示例和输出格式生成精简提示词用例，避开禁用组合并核对可行的成对覆盖。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 若少样本示例只有纯文本版，可排除 `{"format":"json","shots":"few"}`。生成器会跳过该组合，原有 8 种配置剩下 6 种。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python promptpairloom.py examples/constraints.json --json
 ```
 
 [输入](examples/constraints.json) → [完整报告](examples/constraints.report.json)，`PASS`，退出码 `0`。
+
+<img src="assets/concept.zh-CN.svg" alt="5 条提示词覆盖 11 对可行组合。few 与 json 的搭配被明确禁用。" width="100%">
+
+> 把 `infeasible_pairs` 与 `uncovered` 分开看，后者才是可以测试但还未覆盖的组合。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 报告中的 `summary`
 
@@ -35,6 +42,8 @@ python promptpairloom.py examples/constraints.json --json
 }
 ```
 
+</details>
+
 ## 哪些取值对确实漏测？
 
 在 `exclude` 中填写至多 256 条非空局部配置。候选行只要匹配**任意一条配置的全部字段**就会被剔除。字段和取值必须出现在 `factors` 中。4,096 行上限按筛选前的组合数计算。全部剔除时返回输入错误。
@@ -47,7 +56,9 @@ python promptpairloom.py examples/constraints.json --json
 - 行数上限留下缺口。
 - 模板遗漏因素。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · pairs_covered" width="100%">
+## 工作原理
+
+从允许的提示词组合中，每次贪心选择能覆盖最多剩余取值对的一行。达到预算或完成覆盖后，按实际选择的行核对覆盖情况。
 
 ## 快速开始
 
@@ -65,11 +76,7 @@ promptpairloom examples/clean.json --json
 promptpairloom examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="PromptPairLoom 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-从允许的提示词组合中，每次贪心选择能覆盖最多剩余取值对的一行。达到预算或完成覆盖后，按实际选择的行核对覆盖情况。
+<img src="assets/demo.zh-CN.svg" alt="PromptPairLoom 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -156,6 +163,8 @@ promptpairloom [-h] [--version] [--json] input
 [Microsoft PICT](https://github.com/microsoft/pict) 和 [allpairspy](https://github.com/pairwise-testing/python-allpairspy) 都能生成两两组合测试用例。PromptPairLoom 侧重提示词渲染，严格限制生成行数，并列出仍未覆盖的可行取值对。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

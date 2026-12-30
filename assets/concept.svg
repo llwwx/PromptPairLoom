@@ -1,40 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>PromptPairLoom · Two settings never appear together.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">Two settings never appear together.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">pairs_covered</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">12</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">selected_rows</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">4</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">full_factorial_rows</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">8</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">pairs_covered</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="99.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">selected_rows</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="99.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">full_factorial_rows</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">8</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">A smaller test set, every feasible pair</title>
+<desc id="desc">Five prompts cover all eleven feasible pairs. The few-shot and JSON pairing is explicitly excluded.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#fbf2df" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#372744" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >All 11 feasible pairs are covered</text>
+<text x="1156.0" y="54.0" fill="#665869" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >5 prompts   /   6</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#d2c7be" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="48.0" y="127.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="660" text-anchor="start" letter-spacing="0" xml:space="preserve" >tone × shots</text>
+<text x="48.0" y="235.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >brief</text>
+<text x="206.0" y="174.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >zero</text>
+<rect x="152.00" y="197.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(206 227) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="321.0" y="174.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >few</text>
+<rect x="267.00" y="197.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(321 227) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="48.0" y="306.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >formal</text>
+<rect x="152.00" y="268.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(206 298) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="267.00" y="268.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(321 298) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="426.0" y="127.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="660" text-anchor="start" letter-spacing="0" xml:space="preserve" >tone × format</text>
+<text x="426.0" y="235.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >brief</text>
+<text x="584.0" y="174.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >json</text>
+<rect x="530.00" y="197.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(584 227) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="699.0" y="174.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >text</text>
+<rect x="645.00" y="197.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(699 227) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="426.0" y="306.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >formal</text>
+<rect x="530.00" y="268.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(584 298) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="645.00" y="268.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(699 298) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="804.0" y="127.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="660" text-anchor="start" letter-spacing="0" xml:space="preserve" >shots × format</text>
+<text x="804.0" y="235.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >zero</text>
+<text x="962.0" y="174.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >json</text>
+<rect x="908.00" y="197.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(962 227) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1077.0" y="174.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" >text</text>
+<rect x="1023.00" y="197.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(1077 227) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="804.0" y="306.0" fill="#372744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >few</text>
+<rect x="908.00" y="268.00" width="108.00" height="60.00" rx="5" fill="#a93426" stroke="none" stroke-width="1" />
+<g transform="translate(962 298) rotate(0) scale(1.1)">
+<path d="M-7 -7 L7 7 M-7 7 L7 -7" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="1023.00" y="268.00" width="108.00" height="60.00" rx="5" fill="#146b5f" stroke="none" stroke-width="1" />
+<g transform="translate(1077 298) rotate(0) scale(1.1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#fbf2df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#372744" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#fbf2df" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >Excluded by rule    few × json</text>
+<text x="1154.0" y="413.0" fill="#fbf2df" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >uncovered    []</text>
 </svg>
